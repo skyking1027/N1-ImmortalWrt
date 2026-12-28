@@ -14,6 +14,9 @@ sed -i '$a src-git smpackage https://github.com/kenzok8/small-package' feeds.con
 # 更新 feeds（第一次）
 ./scripts/feeds update -a
 ./scripts/feeds install -a
+# 去掉 smpackage feed 里的 luci-app-tailscale: 它依赖官方 tailscale 核心包,
+# 与 whzhni1 版自带的 /etc/config/tailscale、/etc/init.d/tailscale 文件冲突
+rm -rf package/feeds/smpackage/luci-app-tailscale
 # Add packages
 git clone --depth=1 https://github.com/ophub/luci-app-amlogic package/amlogic
 # Vantage 主题 + 仪表盘
